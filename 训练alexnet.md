@@ -188,3 +188,23 @@ layer {
     backend: LMDB
   }
 }
+**(2)修改solver.prototxt**  
+```
+net: "/add/your/path/train_val.prototxt" # 网络模型文件路径
+test_iter: 100 # test的迭代次数，批处理大小是50，100×50为测试集个数
+test_interval: 100 # 训练时每迭代500次测试一次
+base_lr: 0.01 # 学习率
+lr_policy: "step" # 学习率的改变策略
+gamma: 0.1 # 学习率每次改变的值
+stepsize: 500 # 步长，每迭代500，base_lr = base_lr*gamma
+display: 20 # 每迭代20次显示，前面调参的时候，可以多显示，真正训练可调高该数值
+max_iter: 1000 # 最大迭代次数
+
+momentum: 0.9 # 动量
+
+weight_decay: 0.0005 # 权重衰减
+
+snapshot: 200 # 每迭代200次存储一次Caffemodel。即训练好的模型。
+snapshot_prefix: "/add/your/path" # 训练好模型的存储位置
+slover_mode: CPU
+```
