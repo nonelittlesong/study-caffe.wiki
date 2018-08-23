@@ -145,6 +145,7 @@ $TOOLS/compute_image_mean $EXAMPLE/train_lmdb \  \
 echo "Done."
 ```
 在caffe根目录下运行`./add/your/path/make_imagenet_mean.sh  
+
 四、 设置参数
 -----------
 **(1)修改train_val.prototxt**  
