@@ -32,3 +32,9 @@ def main(argv)
 if __name__ == '__main__':
     main(sys.argv)
 ```
+shell:
+
+    image_path = '/add/your/images/path/*.jpg'
+    image_label = '0'
+    for image_name in $image_path; do python inputTxt.py $imagename $image_label; done
+
