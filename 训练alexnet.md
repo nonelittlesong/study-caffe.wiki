@@ -188,6 +188,7 @@ layer {
     backend: LMDB
   }
 }
+```
 **(2)修改solver.prototxt**  
 ```
 net: "/add/your/path/train_val.prototxt" # 网络模型文件路径
