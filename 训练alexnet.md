@@ -126,3 +126,22 @@ GLOG_logtostderr=1 $TOOLS/convert_imageset \
 
 echo "Done."
 ```
+三、 对现有图片求均值
+------------------
+使用imagenet中的make_imagenet_mean.sh对训练图片数据求均值，将其拷贝到你的文件目录下，修改下路径：  
+```
+#!/usr/bin/env sh
+# Compute the mean image from the imagenet training lmdb
+# N.B. this is available in data/ilsvrc12
+
+EXAMPLE = /add/your/path
+# DATA = data/ilsvrc12
+TOOLS = build/tools
+
+$TOOLS/compute_image_mean $EXAMPLE/train_lmdb \  \
+
+  $EXAMPLE/imagenet_mean.binaryproto
+
+echo "Done."
+```
+在caffe根目录下运行`./add/your/path/make_imagenet_mean.sh  
