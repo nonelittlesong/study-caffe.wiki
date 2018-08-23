@@ -145,3 +145,46 @@ $TOOLS/compute_image_mean $EXAMPLE/train_lmdb \  \
 echo "Done."
 ```
 在caffe根目录下运行`./add/your/path/make_imagenet_mean.sh  
+四、 设置参数
+-----------
+**(1)修改train_val.prototxt**  
+```
+name: "AlexNet"
+layer {
+  name: "data"
+  type: "Data"
+  top: "data"
+  top: "label"
+  include {
+    phase: TRAIN
+  }
+  transform_param {
+    mirror: true
+    crop_size: 227
+    mean_file: "/add/your/path/imagenet_mean.binaryproto"
+  }
+  data_param {
+    source: "/add/your/path/train_lmdb"
+    batch_size: 50
+    backend: LMDB
+  }
+}
+layer {
+  name: "data"
+  type: "Data"
+  top: "data"
+  top: "label"
+  include {
+    phase: TEST
+  }
+  transform_param {
+    mirror: false
+    crop_size: 227
+    mean_file: "/add/your/path/imagenet_mean.binaryproto" #上同
+  }
+  data_param {
+    source: "/add/your/path/test_lmdb" #上同
+    batch_size: 5
+    backend: LMDB
+  }
+}
