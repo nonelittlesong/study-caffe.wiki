@@ -36,5 +36,30 @@ shell:
 
     image_path = '/add/your/images/path/*.jpg'
     image_label = '0'
-    for image_name in $image_path; do python inputTxt.py $imagename $image_label; done
+    for image_name in $image_path; do python inputTxt.py $image_name $image_label; done
 
+二、 生成训练集和测试集
+--------------------
+**生成train.txt和val.txt**  
+python代码：
+```py
+from numpy.matlib import random
+
+dataSet = []
+fileIn = open('/add/your/path/all.txt')
+for line in fileIn.readlines():
+    dataSet.append(line.strip())
+
+random.shuffle(dataSet)
+pos = int(len(dataSet) * 0.75)
+traindata = dataSet[:pos]
+testdata = dataSet[pos:]
+
+f = open('/add/your/traintxt/path/train.txt', 'w')
+for row in traindata:
+    f.write(row + '\n')
+f.close()
+f = open('/add/your/valtxt/path/val.txt', 'w')
+for row in testdata:
+    f.write(row + '\n')
+f.close
