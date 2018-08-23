@@ -210,3 +210,11 @@ snapshot: 200 # 每迭代200次存储一次Caffemodel。即训练好的模型。
 snapshot_prefix: "/add/your/path" # 训练好模型的存储位置
 slover_mode: CPU
 ```
+
+五、 开始训练
+-----------
+```
+#！/usr/bin/env sh
+# set -e
+./build/tools/caffe train --solver=/add/your/path/solver.prototxt
+```
