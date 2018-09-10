@@ -3,7 +3,7 @@
 
 一、 生成标签
 -----------
-python代码:  
+python代码inputTxt.py:  
 ```py
 import argparse
 import sys, os
