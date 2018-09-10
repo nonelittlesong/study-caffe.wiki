@@ -16,7 +16,7 @@ def writeouput(result, path):
         f = open(path, 'w')
         f.write(result + '\n')
         f.close()
-def main(argv)
+def main(argv):
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "image_name",
