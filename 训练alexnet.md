@@ -219,5 +219,5 @@ slover_mode: CPU
 ```
 六、 注意
 --------
-1. 等号左右两边不要加空格
-2. $DATA_ROOT 与 image_name拼接后必须是文件的真实路径
+1.  等号左右两边不要加空格
+2.  $DATA_ROOT 与 image_name拼接后必须是文件的真实路径
