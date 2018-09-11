@@ -217,3 +217,7 @@ slover_mode: CPU
 # set -e
 ./build/tools/caffe train --solver=/add/your/path/solver.prototxt
 ```
+六、 注意
+--------
+1. 等号左右两边不要加空格
+2. $DATA_ROOT 与 image_name拼接后必须是文件的真实路径
